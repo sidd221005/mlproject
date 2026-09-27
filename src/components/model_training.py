@@ -95,7 +95,7 @@ class ModelTrainer:
             print(f"Best model: {best_model_name}, score: {best_model_score:.4f}")
 
             if best_model_score<0.6:
-                raise CustomException("No best model found")
+                raise CustomException("No best model found",sys)
 
             logging.info(f"Best model found on both training and testing dataset")
 

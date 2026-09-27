@@ -28,11 +28,11 @@ try:
                 para=param[list(models.keys())[i]]
 
                 gs=GridSearchCV(model,para,cv=3)
-                gs.fit(X_train,y_train)
+                gs.fit(X_train,y_train) #fitting the data with every model and every parameter to get the best parameter for the model
 
 
                 model.set_params(**gs.best_params_)
-                model.fit(X_train,y_train)
+                model.fit(X_train,y_train) #fitting the data with the best parameter and the model obtained from the grid search cv
 
                 # Train model
                # model.fit(X_train,y_train)
@@ -54,3 +54,14 @@ try:
 
 except Exception as e:
     raise CustomException(e,sys)
+
+
+
+
+def load_object(file_path):
+    try:
+        with open(file_path, "rb") as file_obj:
+            return dill.load(file_obj)
+
+    except Exception as e:
+        raise CustomException(e, sys)
