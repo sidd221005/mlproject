@@ -29,6 +29,12 @@ def predict_datapoint():
         pred_df=data.get_data_as_data_frame()
         print(pred_df)
 
+        model_path = os.path.join("artifacts", "model.pkl")
+        preprocessor_path = os.path.join("artifacts", "preprocessor.pkl")
+        model = load_object(file_path=model_path)
+        preprocessor = load_object(file_path=preprocessor_path)
+
+
         predict_pipeline= PredictPipeline()
         results=predict_pipeline.predict(pred_df)
         return render_template('home.html',results=results[0])
