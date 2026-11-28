@@ -1,4 +1,5 @@
 import sys
+import os
 from src.exception import CustomException
 from src.utils import load_object
 import pandas as pd 
@@ -10,8 +11,8 @@ class PredictPipeline():
 
     def predict(self,features): #the df get processed here 
         try:
-            model_path=r'artifacts\model.pkl'
-            preprocessor_path=r'artifacts\preprocessor.pkl'
+            model_path=os.path.join('artifacts', 'model.pkl')
+            preprocessor_path=os.path.join('artifacts', 'preprocessor.pkl')
             model=load_object(file_path=model_path)
             preprocessor=load_object(file_path=preprocessor_path)
             data_scaled=preprocessor.transform(features)
